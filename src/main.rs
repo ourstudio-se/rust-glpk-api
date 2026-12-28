@@ -439,6 +439,8 @@ async fn main() -> std::io::Result<()> {
                     .route("/solve", web::post().to(solve)),
             )
     })
+    // Drop queued requests whose client has disconnected.
+    .h1_allow_half_closed(false)
     .bind(("0.0.0.0", port))?
     .run()
     .await
